@@ -1,0 +1,196 @@
+{% comment %}
+  Q-Biz Text Block - A customizable text block for any Shopify theme
+  Usage: Add this block to any section in your theme editor
+{% endcomment %}
+
+{%- liquid
+  assign text_content = block.settings.text_content | default: "Hello World!"
+  assign font_size = block.settings.font_size | default: 16
+  assign text_color = block.settings.text_color | default: "#000000"
+  assign background_color = block.settings.background_color | default: "#ffffff"
+  assign alignment = block.settings.alignment | default: "left"
+  assign padding = block.settings.padding | default: 20
+  assign margin = block.settings.margin | default: 0
+  assign border_radius = block.settings.border_radius | default: 0
+  assign border_width = block.settings.border_width | default: 0
+  assign border_color = block.settings.border_color | default: "#000000"
+  assign text_shadow = block.settings.text_shadow | default: false
+  assign box_shadow = block.settings.box_shadow | default: false
+-%}
+
+<style>
+  .q-biz-text-block-{{ block.id }} {
+    font-size: {{ font_size }}px;
+    color: {{ text_color }};
+    background-color: {{ background_color }};
+    text-align: {{ alignment }};
+    padding: {{ padding }}px;
+    margin: {{ margin }}px;
+    border-radius: {{ border_radius }}px;
+    border: {{ border_width }}px solid {{ border_color }};
+    {% if text_shadow %}
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    {% endif %}
+    {% if box_shadow %}
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    {% endif %}
+    display: flex;
+    align-items: center;
+    justify-content: {% if alignment == 'center' %}center{% elsif alignment == 'right' %}flex-end{% else %}flex-start{% endif %};
+    min-height: 60px;
+    word-wrap: break-word;
+    line-height: 1.4;
+  }
+  
+  .q-biz-text-block-{{ block.id }} p {
+    margin: 0;
+    padding: 0;
+  }
+  
+  @media (max-width: 768px) {
+    .q-biz-text-block-{{ block.id }} {
+      font-size: {{ font_size | times: 0.9 }}px;
+      padding: {{ padding | times: 0.8 }}px;
+    }
+  }
+</style>
+
+<div class="q-biz-text-block-{{ block.id }}">
+  <p>{{ text_content }}</p>
+</div>
+
+{% schema %}
+{
+  "name": "Q-Biz Text Block",
+  "target": "section",
+  "available_if": "{{ app.metafields.q_biz_blocks.enabled }}",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text_content",
+      "label": "Text Content",
+      "default": "Hello World!",
+      "info": "Enter the text you want to display"
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "label": "Font Size",
+      "min": 12,
+      "max": 48,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Text Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "label": "Padding",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin",
+      "label": "Margin",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "Border Radius",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "border_width",
+      "label": "Border Width",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border Color",
+      "default": "#000000"
+    },
+    {
+      "type": "checkbox",
+      "id": "text_shadow",
+      "label": "Text Shadow",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "box_shadow",
+      "label": "Box Shadow",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Q-Biz Text Block",
+      "settings": {
+        "text_content": "Hello World!",
+        "font_size": 16,
+        "text_color": "#000000",
+        "background_color": "#ffffff",
+        "alignment": "left",
+        "padding": 20,
+        "margin": 0,
+        "border_radius": 0,
+        "border_width": 0,
+        "border_color": "#000000",
+        "text_shadow": false,
+        "box_shadow": false
+      }
+    }
+  ]
+}
+{% endschema %}

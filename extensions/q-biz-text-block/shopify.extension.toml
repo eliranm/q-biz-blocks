@@ -1,0 +1,19 @@
+name = "q-biz-text-block"
+type = "theme"
+version = "1.0.0"
+
+[build]
+command = ""
+watch = []
+
+[ui]
+enable_create = true
+path = "blocks/q-biz-text-block.liquid"
+
+[[ui.targeting]]
+target = "head"
+include = ["*"]
+
+[[ui.targeting]]
+target = "body"
+include = ["*"]
